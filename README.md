@@ -8,7 +8,7 @@
 [![release](https://img.shields.io/github/v/release/AK-sublime/plainframe)](CHANGELOG.md)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-https://github.com/user-attachments/assets/7037a272-6e30-4c1c-8be0-d13b5e442009
+https://github.com/user-attachments/assets/2e4fb148-3d21-49de-9627-fb1f27d0e14e
 
 One Git repo holds your notes, plans and rules. Claude Code, Codex or any other agent opens
 it, sees where the last session stopped, files what you drop in, and leaves a dated receipt
