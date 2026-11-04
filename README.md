@@ -24,7 +24,8 @@ for every change.
 ## What you get
 
 - **A memory that outlives the chat.** Every session opens already pulled, with the newest
-  receipts and any stuck work in front of it. Nobody re-explains anything.
+  receipts and any stuck work in front of it. Nobody re-explains anything, and
+  `os/scripts/recall.sh` answers "did we ever decide that?" with the page to open.
 - **One inbox for everything.** Drop a note in `inbox/`, or type `IDEA:`, `Q:` or `EDIT:`
   into any page; `/sweep` files each one in its one home and tells you what it couldn't
   decide.

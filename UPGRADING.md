@@ -57,6 +57,15 @@ os/scripts/gen-commands.sh && os/scripts/gen-map.sh && os/scripts/gen-desk.sh &&
 
 The regenerated output is the only version that can be correct either way.
 
+## Coming from 1.12.1 to 1.13.0
+
+- **`os/scripts/recall.sh` arrives with the merge; nothing to set up.** If you changed
+  law 1 or "Where the rest lives" in your `CLAUDE.md`, git may stop on those two lines: keep
+  yours, then add `` `recall.sh` `` to law 1's list of enumerators and the "Did we ever
+  decide or do X?" bullet.
+- **Reversed decisions are tagged `[superseded]` only in `archive/decisions-superseded.md`**,
+  where /audit proposes moving them. If you keep them elsewhere, recall shows them untagged.
+
 ## Coming from 1.11.0 to 1.12.0
 
 - **Sessions read `profile.md` at start.** If your clone has none, run /onboard to write

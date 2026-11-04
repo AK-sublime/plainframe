@@ -537,6 +537,34 @@ grep -qF '**Crlf note** —' "$A/DESK.md"; v "DESK: a CRLF note's title carries 
 reset_world; printf '\n- FLAG: bulleted flag\n  FLAG: indented flag\n```\nFLAG: fenced example\n```\n' >> "$A/os/roadmap.md"; regen "$A"
 grep -qF 'FLAG: bulleted flag' "$A/STATUS.md" && grep -qF 'FLAG: indented flag' "$A/STATUS.md" && ! grep -qF 'fenced example' "$A/STATUS.md" && grep -qF 'FLAG: bulleted flag' "$A/DESK.md"; v "open flags: bulleted and indented count, a fenced example does not"
 reset_world; printf '2099-01-02 invoices: sent the december ones\n' > "$A/archive/worklog-2099.md"; grep -vE '^[0-9]{4}-[0-9]{2}-[0-9]{2} ' "$A/os/worklog.md" > "$W/wl"; cp "$W/wl" "$A/os/worklog.md"; mk session-start.sh; said 'the last ones are in archive/worklog-2099.md'; v "session start: after a rotation, it points at the archived receipts" "$W/out"
+# -- Recall ------------------------------------------------------------------------
+echo "== recall"
+reset_world
+printf '\n## 2099-01-01: Zebraquartz first call\n\n**Decision:** zebraquartz goes left.\n\n**Status:** confirmed\n\n## 2099-01-02 — Zebraquartz second call\n\n**Decision:** zebraquartz goes right.\n\n**Status:** draft\n' >> "$A/os/decisions.md"
+printf '\n## 2098-12-31: Zebraquartz old call\n\nzebraquartz went up.\n' >> "$A/archive/decisions-superseded.md"
+long=$(i=0; while [ $i -lt 120 ]; do printf '\342\200\224'; i=$((i + 1)); done)
+printf '2099-01-03 zoo: zebraquartz fed\n```\n2099-01-04 example: zebraquartz in a fence\n```\n2099-01-05 is when zebraquartz prose happens.\n2099-01-06 zoo: zebraquartz moved\n2099-01-08 zoo: notzebraquartz only\n2099-01-09 zoo: %s zebraquartz %s\n' "$long" "$long" >> "$A/os/worklog.md"
+printf '2098-06-01 zoo: zebraquartz born\n' > "$A/archive/worklog-2098.md"
+printf '# Handoff: zoo\n\nzebraquartz handed off\n' > "$A/os/handoffs/2099-01-07-120000-zoo.md"
+printf 'zebraquartz in the satellite\n' >> "$W/sat/docs/handoffs/2026-01-01-one.md"
+printf '# Zoo\n\n<!-- source: https://example.invalid -->\n<!-- trust: data -->\nzebraquartz copied text\n<!-- /trust -->\nzebraquartz my own words\n' > "$A/answers/zoo.md"
+mk recall.sh ZebraQuartz
+awk '/^## /' "$W/out" | tr '\n' ' ' | grep -qF '## decisions (6) ## receipts (4) ## handoffs (2) ## answers (2)'; v "recall: the kinds print in law-2 order, every source counted" "$W/out"
+sed -n '/^## decisions/,/^$/p' "$W/out" > "$W/dec"; sed -n 2p "$W/dec" | grep -qF '2099-01-02  os/decisions.md:' && grep -F '2099-01-02' "$W/dec" | grep -qF '[draft — void, law 2]' \
+  && grep -F '2099-01-01' "$W/dec" | grep -qF 'Zebraquartz first call › **Decision:** zebraquartz goes left.' && ! grep -F '2099-01-01' "$W/dec" | grep -qF '[draft' \
+  && grep -F '2098-12-31' "$W/dec" | grep -qF '[superseded]'; v "recall: newest decision first; a draft is void, a superseded call says so" "$W/out"
+sed -n '/^## receipts/,/^$/p' "$W/out" > "$W/rec"; sed -n 3p "$W/rec" | grep -qF '2099-01-06  os/worklog.md:' && grep -qF '2099-01-03  os/worklog.md:' "$W/rec" && grep -qF '2098-06-01  archive/worklog-2098.md:1  zoo: zebraquartz born' "$W/rec" \
+  && ! grep -qE 'in a fence|prose happens|notzebraquartz' "$W/out"; v "recall: receipts only, rotated years included; a fence, prose or a mid-word match is no hit" "$W/out"
+grep -qF '2099-01-07  os/handoffs/2099-01-07-120000-zoo.md:3  zebraquartz handed off' "$W/out" && grep -qF "$W/sat/docs/handoffs/2026-01-01-one.md:2  zebraquartz in the satellite" "$W/out"; v "recall: this repo's handoffs and a satellite's, dated by filename" "$W/out"
+grep -qF 'answers/zoo.md:5  [untrusted origin] zebraquartz copied text' "$W/out" && grep -qF 'answers/zoo.md:7  zebraquartz my own words' "$W/out"; v "recall: a routed block's line is tagged untrusted, the owner's own is not" "$W/out"
+grep -F '2099-01-09' "$W/out" > "$W/long"; grep -qF 'zebraquartz' "$W/long" && grep -qF '…' "$W/long" && [ "$(wc -c < "$W/long")" -lt 320 ] && iconv -f UTF-8 -t UTF-8 "$W/out" >/dev/null 2>&1; v "recall: a long line is cut around the word, never inside a character" "$W/out"
+mk recall.sh --in receipts --since 2099-01-04 -n 1 zebraquartz
+! grep -qF '## decisions' "$W/out" && grep -qF '## receipts (2)' "$W/out" && grep -qF '2099-01-09' "$W/out" && ! grep -qF '2099-01-06  ' "$W/out" && grep -qF '… 1 older — rerun with -n 2' "$W/out"; v "recall: --in, --since and -n narrow it, and say what was held back" "$W/out"
+printf '%s\n' "$W/nowhere-sat" >> "$A/os/satellites.txt"; mk recall.sh --in handoffs zebraquartz
+grep -qF "satellite $W/nowhere-sat is not on this machine" "$W/out"; v "recall: a satellite not on this machine is named, not skipped silently" "$W/out"
+mk recall.sh no-such-word-anywhere; grep -qF 'OK: no hits for "no-such-word-anywhere"' "$W/out"; v "recall: no hits says so, exit 0" "$W/out"
+mk recall.sh; r1=$?; mk recall.sh --in nope zebraquartz; r2=$?; mk recall.sh -n 0 zebraquartz; r3=$?
+[ "$r1" -eq 2 ] && [ "$r2" -eq 2 ] && [ "$r3" -eq 2 ]; v "recall: no words, an unknown kind or -n 0 is a usage error (exit 2)" "$W/out"
 # -- Handoffs ----------------------------------------------------------------------
 echo "== handoffs"
 reset_world; prev=$(find "$A/os/handoffs" -maxdepth 1 -type f -name '[0-9][0-9][0-9][0-9]-*.md' 2>/dev/null | sort | tail -n 1); prev=${prev##*/}

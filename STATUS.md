@@ -8,7 +8,7 @@ receipts are in the session-start report; all of them are in os/worklog.md.
 ## Inbox
 
 - items: 1
-- oldest: 100 day(s)
+- oldest: 109 day(s)
 
 ## Incubator
 

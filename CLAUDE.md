@@ -31,7 +31,7 @@ you.
 
 1. **Read path.** Every session starts AGENTS.md → CLAUDE.md → MAP.md, then only the pages
    MAP routes you to. The forbidden move is model-led semantic rummaging — reading around
-   the repo to figure things out; deterministic enumerators (`markers.sh`, audit checks)
+   the repo to figure things out; deterministic enumerators (`markers.sh`, `recall.sh`, audit checks)
    are sanctioned, bounded exceptions.
 2. **Decision supremacy.** `os/decisions.md` outranks every other page; the newest dated
    entry wins. An entry is only real once the owner confirmed it in-session — an
@@ -142,6 +142,9 @@ hook is wrong — never a routine way around a block.
   first thing in a fresh clone.
 - Full orientation for a human: `os/playbooks/guide.md` (run `/guide`).
 - The ten commands and their playbooks: `os/commands.md`.
+- "Did we ever decide or do X?": `os/scripts/recall.sh <words>` searches the record —
+  decisions first, then receipts, handoffs and answers — and points at the page. Open it
+  before acting; what is true now is where MAP routes.
 - Handing work to a helper — a subagent, a workflow, another session or model:
   `os/playbooks/delegate.md`. Read it before starting one.
 - `/level-up` — weekly 3Ms interview that ships one automation: `os/playbooks/level-up.md`.

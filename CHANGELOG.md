@@ -9,6 +9,33 @@ Versioning starts at 1.0.0 with this file: everything below predates `VERSION` e
 and is backfilled here for the record rather than split across version numbers that were
 never actually cut at the time.
 
+## [1.13.0] — 2026-11-04
+
+Law 1 keeps a session out of the repo at large: MAP routes it to the page that says what is
+true now. But "did we ever decide or do X?" had no answer short of reading around, which is
+exactly what law 1 forbids. This release adds a deterministic search over the record only,
+with no model in the loop. 154 tests, up from 144: ten new, for `recall.sh`.
+
+### Added
+
+- **`os/scripts/recall.sh WORD...`** searches the record, never the whole repo:
+  `os/decisions.md` and `archive/decisions-superseded.md`, then the receipts in
+  `os/worklog.md` and every `archive/worklog-YYYY.md`, then the handoffs here and in each
+  satellite, then `answers/` and `brainstorms/`. It prints them in that order, law 2's, and
+  newest first within each. Every word must start a word on the same line ("cap" finds
+  "caps", not "escape"). A draft ledger entry is tagged `[draft — void, law 2]`, an
+  archived one `[superseded]`, and a line inside a routed block `[untrusted origin]`, by
+  `markers.sh`'s rule. Only receipt lines count as receipts, never the worklog's prose or a
+  fenced example. `--in KIND`, `--since YYYY-MM-DD` and `-n N` narrow it, and a satellite
+  not on this machine is named, not skipped. It reads only, so it leaves no receipt.
+
+### Changed
+
+- **Law 1 names `recall.sh`** beside `markers.sh` as a sanctioned enumerator, and CLAUDE.md's
+  "Where the rest lives" points at it for "Did we ever decide or do X?": a hit is a pointer,
+  so open the page before acting.
+- **README, "What you get"**: the memory point names `recall.sh`.
+
 ## [1.12.1] — 2026-10-26
 
 The repo's front page did not show what Plainframe does or how to start it until well past
