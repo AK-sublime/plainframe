@@ -73,7 +73,7 @@ if [ "$R" -ne "$H" ]; then
   echo "ERROR: $MANIFEST has $H '## <name>' block(s) but only $R complete — each needs '- desc:' and '- playbook:'" >&2
   exit 1
 fi
-if cut -f1 "$TMP/records" | sort | uniq -d | grep -q .; then
+if [ -n "$(cut -f1 "$TMP/records" | sort | uniq -d)" ]; then
   echo "ERROR: duplicate command names in $MANIFEST:" >&2
   cut -f1 "$TMP/records" | sort | uniq -d >&2
   exit 1

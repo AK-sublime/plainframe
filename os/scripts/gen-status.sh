@@ -71,8 +71,8 @@ top_md0() {
 # at the top, and an inbox item can be a large binary.
 captured_at() {
   d=$(head -c 65536 "$1" 2>/dev/null \
-    | grep -a -m 1 -E '^[[:space:]]*(<!--[[:space:]]*)?captured-at:[[:space:]]*[0-9]{4}-[0-9]{2}-[0-9]{2}' \
-    | sed -E 's/.*captured-at:[[:space:]]*([0-9]{4}-[0-9]{2}-[0-9]{2}).*/\1/') || return 1
+    | grep -a -E '^[[:space:]]*(<!--[[:space:]]*)?captured-at:[[:space:]]*[0-9]{4}-[0-9]{2}-[0-9]{2}' \
+    | sed -n -E '1s/.*captured-at:[[:space:]]*([0-9]{4}-[0-9]{2}-[0-9]{2}).*/\1/p') || return 1
   [ -n "$d" ] || return 1
   e=$(date -j -f '%Y-%m-%d %H:%M:%S' "$d 00:00:00" +%s 2>/dev/null) \
     || e=$(date -d "$d 00:00:00" +%s 2>/dev/null) || e=""

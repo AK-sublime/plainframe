@@ -102,7 +102,7 @@ while [ $# -gt 0 ]; do
       # Warn, never refuse: the worklog asks for short receipts, and STATUS
       # cuts each at 160 characters anyway; the detail belongs in the page.
       [ ${#2} -le 200 ] || echo "note: that receipt is ${#2} characters — keep receipts to about 200; the detail belongs in the page or the commit" >&2
-      if printf '%s\n' "$2" | grep -qE '^[0-9]{4}-[0-9]{2}-[0-9]{2} '; then
+      if grep -qE '^[0-9]{4}-[0-9]{2}-[0-9]{2} ' <<< "$2"; then
         RECEIPTS+=("$2")
       else
         RECEIPTS+=("$TODAY $2")
