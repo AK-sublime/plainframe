@@ -9,6 +9,28 @@ Versioning starts at 1.0.0 with this file: everything below predates `VERSION` e
 and is backfilled here for the record rather than split across version numbers that were
 never actually cut at the time.
 
+## [1.14.0] — 2026-12-21
+
+A handoff covered one session. When that session was running others, their unfinished work
+reached the next session only if someone thought to ask for it, and often asked too late. Now
+one main handoff covers them all, and picking it up continues them. No script changes; 154
+tests, as on 1.13.0.
+
+### Added
+
+- **`os/playbooks/handoff.md`, "If this session runs other sessions"**: each sub-session with
+  unfinished work keeps its own handoff, and the main one lists them all. Git decides whether
+  each is current, never the session's own word.
+- **`os/playbooks/handoff.md`, "Picking up a handoff that has sub-sessions"**: giving a session
+  the main handoff is the go-ahead to continue the others, two at a time at most, and never two
+  in one folder.
+- **`_templates/handoff.md`** has a "Sub-sessions" table; delete it when there are none.
+
+### Changed
+
+- **`os/playbooks/delegate.md`**: a separate session keeps its own handoff, updated after every
+  finished piece of work. Picking up a main handoff is an exception to rules 1 and 2.
+
 ## [1.13.0] — 2026-11-04
 
 Law 1 keeps a session out of the repo at large: MAP routes it to the page that says what is

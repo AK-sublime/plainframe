@@ -57,6 +57,14 @@ os/scripts/gen-commands.sh && os/scripts/gen-map.sh && os/scripts/gen-desk.sh &&
 
 The regenerated output is the only version that can be correct either way.
 
+## Coming from 1.13.0 to 1.14.0
+
+- **Giving a session a main handoff now also continues its sub-sessions**, two at a time,
+  without a second yes on cost. If you want to be asked first, change that line in
+  `os/playbooks/handoff.md` and the exception in `os/playbooks/delegate.md`.
+- **Sessions already running don't know the new rule.** Tell each one to keep its own handoff,
+  or let the next `/handoff` collect from them.
+
 ## Coming from 1.12.1 to 1.13.0
 
 - **`os/scripts/recall.sh` arrives with the merge; nothing to set up.** If you changed

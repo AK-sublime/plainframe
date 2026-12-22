@@ -22,6 +22,9 @@ return nothing, and a helper whose session closes dies with it.
    judgement: protected-path edits, wording the owner approves, what ships. Separate
    sessions share the same limit, so splitting work across them saves nothing.
 
+One exception to rules 1 and 2: picking up a main handoff (`os/playbooks/handoff.md`) needs no
+second yes on cost, and may run two sessions at a time.
+
 ## The brief must require
 
 5. No return until the results are complete and verified — an "in progress" reply holds
@@ -33,6 +36,11 @@ return nothing, and a helper whose session closes dies with it.
 8. One unit finished before the next starts.
 9. A workflow subagent cannot write report files: its report goes in a structured-output
    field (for example `report_markdown`); its scripts and data files still save.
+
+A separate session, unlike a subagent, also keeps its own handoff: name the file in the brief,
+and require it updated and committed after every finished piece of work, not only at the end.
+It opens with a "Start here" section that overrides anything older below it, and names any file
+left uncommitted on purpose (`os/playbooks/handoff.md`).
 
 ## While it runs, and after
 
