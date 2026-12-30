@@ -57,6 +57,12 @@ os/scripts/gen-commands.sh && os/scripts/gen-map.sh && os/scripts/gen-desk.sh &&
 
 The regenerated output is the only version that can be correct either way.
 
+## Coming from 1.14.0 to 1.15.0
+
+- **Law 1 now allows one targeted search when MAP comes up empty.** If you changed law 1 in
+  your `CLAUDE.md`, git may stop there: keep yours, then add the new last two sentences if you
+  want them. To keep the stricter rule, leave them out.
+
 ## Coming from 1.13.0 to 1.14.0
 
 - **Giving a session a main handoff now also continues its sub-sessions**, two at a time,

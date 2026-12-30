@@ -9,6 +9,23 @@ Versioning starts at 1.0.0 with this file: everything below predates `VERSION` e
 and is backfilled here for the record rather than split across version numbers that were
 never actually cut at the time.
 
+## [1.15.0] — 2026-12-30
+
+Law 1 sent a session to MAP and forbade looking anywhere else. When MAP missed a page, the
+session could not go and find it, so it missed things or stopped. It may now make one targeted
+search, and has to say which page MAP should have pointed to. 154 tests, as on 1.14.0.
+
+### Changed
+
+- **Law 1 allows one targeted search** when MAP and the sanctioned scripts (`markers.sh`,
+  `recall.sh`, audit checks) don't answer the question. The session says it searched and names
+  the page MAP should have pointed to. Reading around the repo is still forbidden.
+
+### Fixed
+
+- **Three greps could miss a match under `pipefail`** (`gen-status.sh`, `gen-commands.sh`,
+  `sync.sh`), found by ShellCheck's SC2337.
+
 ## [1.14.0] — 2026-12-21
 
 A handoff covered one session. When that session was running others, their unfinished work

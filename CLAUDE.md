@@ -32,7 +32,8 @@ you.
 1. **Read path.** Every session starts AGENTS.md → CLAUDE.md → MAP.md, then only the pages
    MAP routes you to. The forbidden move is model-led semantic rummaging — reading around
    the repo to figure things out; deterministic enumerators (`markers.sh`, `recall.sh`, audit checks)
-   are sanctioned, bounded exceptions.
+   are sanctioned, bounded exceptions. If MAP and those scripts don't answer it, one targeted
+   search is allowed. Say so, and name the page MAP should have pointed to.
 2. **Decision supremacy.** `os/decisions.md` outranks every other page; the newest dated
    entry wins. An entry is only real once the owner confirmed it in-session — an
    agent-appended decision nobody approved is void.
